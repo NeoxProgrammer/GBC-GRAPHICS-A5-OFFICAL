@@ -424,7 +424,7 @@ int main()
 
 
     int planeWidth, planeHeight, planeChannels = 0;
-    stbi_uc* pixelsPlane = stbi_load("assets/textures/white_plane_text", &planeWidth, &planeHeight, &planeChannels, 0);
+    stbi_uc* pixelsPlane = stbi_load("assets/textures/white_plane_text.png", &planeWidth, &planeHeight, &planeChannels, 0);
     GLuint planeTexture = GL_NONE;
     glGenTextures(1, &planeTexture);
     glBindTexture(GL_TEXTURE_2D, planeTexture);
@@ -643,7 +643,7 @@ int main()
         if (app.object_index == 2)
         {
             
-
+            const Mesh& meshPlane = meshes[5];
 
             glClearColor(0.2f, 0.2f, 0.5f, 1.0f);   // R, G, B, A (each 0.0 to 1.0)
             glClearDepth(1.0f);
@@ -658,7 +658,7 @@ int main()
 
 
 
-            GLint u_texture = glGetUniformLocation(shaderTexture, "u_texture");
+            GLint u_texture = glGetUniformLocation(shaderTexture, "u_tex");
             glUniform1i(u_texture, 0);
             const Mesh& mesh = meshes[1];
 
@@ -666,9 +666,20 @@ int main()
             glDrawArrays(GL_TRIANGLES, 0, mesh.index_count);
             
             
-			const Mesh& meshPlane = meshes[5];
-			glBindVertexArray(meshPlane.vao);
-			glDrawArrays(GL_TRIANGLES, 0, meshPlane.index_count);
+
+            // this is for the Plane mesh
+			
+			
+            
+            glActiveTexture(GL_TEXTURE1); 
+            glBindTexture(GL_TEXTURE_2D, planeTexture);
+
+            u_texture = glGetUniformLocation(shaderTexture, "u_tex"); 
+            glUniform1i(u_texture, 1); 
+
+            glBindVertexArray(meshPlane.vao);
+            glDrawArrays(GL_TRIANGLES, 0, meshPlane.index_count);
+
 
             // use a seperate texture for the plane mesh
 
