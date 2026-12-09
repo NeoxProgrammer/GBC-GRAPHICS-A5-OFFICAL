@@ -38,12 +38,82 @@ using namespace std;
 void APIENTRY DebugCallback(GLenum source, GLenum type, unsigned int id, GLenum severity, GLsizei length, const char* message, const void* userParam);
 void KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
 
+// Light Class
+class Light 
+{
+     glm::vec3 position; 
+     glm::vec3 color; 
+     glm::vec3 attenuation =  glm::vec3(1,0,0);
+
+     glm::vec3 ambient; 
+     glm::vec3 difuse; 
+     glm::vec3 specular; 
+
+public:
+
+     Light(glm::vec3 position, glm::vec3 color)
+     {
+         this->position = position; 
+         this->color = color; 
+     }
+
+     Light(glm::vec3 position, glm::vec3 color,glm::vec3 Atennuataion)
+     {
+         this->position = position;
+         this->color = color;
+         this->attenuation = Atennuataion; 
+
+
+
+
+     }
+
+
+     glm::vec3 GetAttenuation() 
+     {
+         return attenuation;
+
+     }
+
+     glm::vec3 GetPosition() 
+     {
+         return position; 
+
+     }
+
+     glm::vec3 GetColor()
+     {
+         return color;
+
+     }
+
+     void SetPosition(glm::vec3 position)
+     {
+         this->position = position; 
+
+
+     }
+
+     
+
+
+
+
+
+};
+
+
+
+
+
+
+
+
+
+
+
 
 //KEYBOARD CONTROLS
-
-
-
-
 glm::vec3 CameraPos = glm::vec3(0.0f, 0.0f, 3.0f); 
 glm::vec3 CameraFront = glm::vec3(0.0f, 0.0f,-1.0f);
 glm::vec3 CameraUp = glm::vec3(0.0f, 1.0f, 0.0f);
@@ -403,6 +473,14 @@ int main()
     GLuint triangleFs = LoadShader(GL_FRAGMENT_SHADER, "./assets/shaders/vertex_color.frag");
     GLuint shaderTriangle = LoadProgram(triangleVs, triangleFs);
 
+
+
+    GLuint lightingVs = LoadShader(GL_VERTEX_SHADER, "./assets/shaders/lighting.vert");
+    GLuint lightingFs = LoadShader(GL_FRAGMENT_SHADER, "./assets/shaders/lighting.frag");
+    GLuint shaderLighting = LoadProgram(lightingVs, lightingFs);
+
+
+
     // Add point shader
     GLuint vsPoints = LoadShader(GL_VERTEX_SHADER, "./assets/shaders/points.vert");
     GLuint shaderPoints = LoadProgram(vsPoints, fsVertexColor);
@@ -642,7 +720,6 @@ int main()
 
         if (app.object_index == 2)
         {
-            
             const Mesh& meshPlane = meshes[5];
 
             glClearColor(0.2f, 0.2f, 0.5f, 1.0f);   // R, G, B, A (each 0.0 to 1.0)
@@ -682,13 +759,6 @@ int main()
 
 
             // use a seperate texture for the plane mesh
-
-			
-            
-
-            
-           
-
         }
 
 
