@@ -103,7 +103,7 @@ struct PointLight {
     vec3 specular;
 };  
 
-#define NR_POINT_LIGHTS 4  
+#define NR_POINT_LIGHTS 1
 uniform PointLight pointLights[NR_POINT_LIGHTS];
 
 vec3 CalcPointLight(PointLight light, vec3 normal, vec3 fragPos, vec3 viewDir)

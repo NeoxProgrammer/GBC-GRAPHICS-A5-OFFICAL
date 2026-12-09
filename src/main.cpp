@@ -720,22 +720,92 @@ int main()
 
         if (app.object_index == 2)
         {
-            const Mesh& meshPlane = meshes[5];
 
             glClearColor(0.2f, 0.2f, 0.5f, 1.0f);   // R, G, B, A (each 0.0 to 1.0)
             glClearDepth(1.0f);
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-            glUseProgram(shaderTexture);
+
+            glUseProgram(shaderLighting);
+            GLint DiffuseMaterial = glGetUniformLocation(shaderLighting, "material.diffuse");
+            glUniform1i(DiffuseMaterial, 0);
+
+            GLint SpecularMaterial = glGetUniformLocation(shaderLighting, "material.specular");
+            glUniform1i(SpecularMaterial, 1);
+
+            GLint ShinenessMaterial = glGetUniformLocation(shaderLighting, "material.shininess");
+            glUniform1f(ShinenessMaterial, 32.0f);
+
+            GLint loc_model = glGetUniformLocation(shaderLighting, "model"); 
+            GLint loc_view = glGetUniformLocation(shaderLighting, "view"); 
+            GLint loc_proj = glGetUniformLocation(shaderLighting, "projection"); 
+            GLint loc_viewpos = glGetUniformLocation(shaderLighting, "viewPos");
+
+            glUniformMatrix4fv(loc_model, 1, GL_FALSE, glm::value_ptr(world)); 
+            glUniformMatrix4fv(loc_view, 1, GL_FALSE, glm::value_ptr(view));
+            glUniformMatrix4fv(loc_proj, 1, GL_FALSE, glm::value_ptr(proj));
+
+            glUniform3fv(loc_viewpos, 1,  glm::value_ptr(CameraPos));
+
+            GLint loc_dir_dir = glGetUniformLocation(shaderLighting, "dirLight.direction");
+            GLint loc_dir_amb = glGetUniformLocation(shaderLighting, "dirLight.ambient");
+            GLint loc_dir_dif = glGetUniformLocation(shaderLighting, "dirLight.diffuse");
+            GLint loc_dir_spec = glGetUniformLocation(shaderLighting, "dirLight.specular");
+
+            glm::vec3 dirDir = glm::normalize(glm::vec3(-0.3f, -1.0f, -0.4f));
+            glm::vec3 dirAmb = glm::vec3(0.2f);
+            glm::vec3 dirDif = glm::vec3(0.8f);
+            glm::vec3 dirSpec = glm::vec3(0.3f);
+
+            glUniform3fv(loc_dir_dir, 1, glm::value_ptr(dirDir));
+            glUniform3fv(loc_dir_amb, 1, glm::value_ptr(dirAmb));
+            glUniform3fv(loc_dir_dif, 1, glm::value_ptr(dirDif));
+            glUniform3fv(loc_dir_spec, 1, glm::value_ptr(dirSpec));
+
+
+
+
+
+            glActiveTexture(GL_TEXTURE0);
+
+           
+
+           
+
+
+
+
+
+
+
+
+
+
+
+
+            const Mesh& meshPlane = meshes[5];
+
+            glActiveTexture(GL_TEXTURE0);
+            glBindTexture(GL_TEXTURE_2D, carTexture);
+            glActiveTexture(GL_TEXTURE1);
+            glBindTexture(GL_TEXTURE_2D, carTexture);
+
+            glBindVertexArray(meshes[1].vao);
+            glDrawArrays(GL_TRIANGLES, 0, meshes[1].index_count);
+
+
+
+           
+            /*glUseProgram(shaderTexture);
             static float animate_z = 0.0f;
             GLint u_mvp = glGetUniformLocation(shaderTexture, "u_mvp"); 
             
             glUniformMatrix4fv(u_mvp, 1, GL_FALSE, value_ptr(mvp)); 
-            glActiveTexture(GL_TEXTURE0);
-            glBindTexture(GL_TEXTURE_2D, carTexture);
+            
+            glBindTexture(GL_TEXTURE_2D, carTexture);*/
 
 
 
-            GLint u_texture = glGetUniformLocation(shaderTexture, "u_tex");
+            /*GLint u_texture = glGetUniformLocation(shaderTexture, "u_tex");
             glUniform1i(u_texture, 0);
             const Mesh& mesh = meshes[1];
 
@@ -755,7 +825,16 @@ int main()
             glUniform1i(u_texture, 1); 
 
             glBindVertexArray(meshPlane.vao);
-            glDrawArrays(GL_TRIANGLES, 0, meshPlane.index_count);
+            glDrawArrays(GL_TRIANGLES, 0, meshPlane.index_count);*/
+
+
+
+            
+            
+
+           
+
+
 
 
             // use a seperate texture for the plane mesh
