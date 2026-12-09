@@ -610,6 +610,7 @@ int main()
     glfwSetInputMode(app.window, GLFW_CURSOR, GLFW_CURSOR_DISABLED); 
     while (!glfwWindowShouldClose(app.window))
     {
+        app.object_index = 2; 
         float currentFrame = glfwGetTime(); 
         deltaTime = currentFrame - lastFrame; 
         lastFrame = currentFrame; 
@@ -771,7 +772,7 @@ int main()
             glUniform3fv(glGetUniformLocation(shaderLighting, "dirLight.diffuse"), 1, glm::value_ptr(dirColor * 0.90f));
             glUniform3fv(glGetUniformLocation(shaderLighting, "dirLight.specular"), 1, glm::value_ptr(dirColor * 0.50f));
 
-            // ---- 2) spot light above the shoe, pointing straight down ----
+            
             glm::vec3 spotPos = meshPos + glm::vec3(0.0f, 3.0f, 0.0f);
             glUniform3fv(glGetUniformLocation(shaderLighting, "spotLight.position"), 1, glm::value_ptr(spotPos));
             glUniform3f(glGetUniformLocation(shaderLighting, "spotLight.direction"), 0.0f, -1.0f, 0.0f);
