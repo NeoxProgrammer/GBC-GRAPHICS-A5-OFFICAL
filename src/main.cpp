@@ -495,6 +495,7 @@ int main()
     GLuint lightingVs = LoadShader(GL_VERTEX_SHADER, "./assets/shaders/lighting.vert");
     GLuint lightingFs = LoadShader(GL_FRAGMENT_SHADER, "./assets/shaders/lighting.frag");
     GLuint shaderLighting = LoadProgram(lightingVs, lightingFs);
+   
 
 
 
@@ -737,160 +738,110 @@ int main()
 
 
 
+
         if (app.object_index == 2)
         {
             glClearColor(0.05f, 0.05f, 0.1f, 1.0f);
-            glClearDepth(1.0f);
+            
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
+            glEnable(GL_DEPTH_TEST);
             glUseProgram(shaderLighting);
 
-            GLint viewPosLoc = glGetUniformLocation(shaderLighting, "viewPos"); 
-            glUniform3f(viewPosLoc, CameraPos.x, CameraPos.y, CameraPos.z); 
+            // Camera
+            GLint viewPosLoc = glGetUniformLocation(shaderLighting, "viewPos");
+            glUniform3f(viewPosLoc, CameraPos.x, CameraPos.y, CameraPos.z);
 
-
-            glUniform1f(glGetUniformLocation(shaderLighting, "material.shininess"), 32.0f); 
-
-            glUniform3f(glGetUniformLocation(shaderLighting, "dirLight.direction"),-0.2f, -1.0f,-0.3f); 
-
-            glUniform3f(glGetUniformLocation(shaderLighting, "dirLight.ambient"), 0.05f, 0.05f, 0.05f);
-
-            glUniform3f(glGetUniformLocation(shaderLighting, "dirLight.diffuse"), 0.4f, 0.4f, 0.4f);
-
-            glUniform3f(glGetUniformLocation(shaderLighting, "dirLight.specular"), 0.5f, 0.5f, 0.5f);
-
-
-            glUniform3f(glGetUniformLocation(shaderLighting, "pointlights[0].position"), PointLightPositions[0].x, PointLightPositions[0].y, PointLightPositions[0].z);
-            glUniform3f(glGetUniformLocation(shaderLighting, "pointlights[0].ambient"), 0.05f, 0.05f, 0.05f);
-            glUniform3f(glGetUniformLocation(shaderLighting, "pointlights[0].diffuse"), 0.8f, 0.8f, 0.8f);
-            glUniform3f(glGetUniformLocation(shaderLighting, "pointlights[0].specular"), 1.0f, 1.0f, 1.0f);
-            glUniform1f(glGetUniformLocation(shaderLighting, "pointlights[0].constant"), 1.0f);
-            glUniform1f(glGetUniformLocation(shaderLighting, "pointlights[0].linear"), 0.09f);
-            glUniform1f(glGetUniformLocation(shaderLighting, "pointlights[0].quadratic"), 0.032f);
-
-            // spot light
-            glUniform3f(glGetUniformLocation(shaderLighting, "spotLight.position"),CameraPos.x,CameraPos.y,CameraPos.z);
-            glUniform3f(glGetUniformLocation(shaderLighting, "spotLight.direction"), CameraFront.x, CameraFront.y, CameraFront.z);
-            glUniform3f(glGetUniformLocation(shaderLighting, "spotLight.ambient"),0.0f, 0.0f, 0.0f);
-            glUniform3f(glGetUniformLocation(shaderLighting, "spotLight.diffuse"), 1.0f, 1.0f, 1.0f);
-            glUniform3f(glGetUniformLocation(shaderLighting, "spotLight.specular"), 1.0f, 1.0f, 1.0f);
-            glUniform1f(glGetUniformLocation(shaderLighting, "spotLight.specular"), 1.0f);
-            glUniform1f(glGetUniformLocation(shaderLighting, "spotLight.quadratic"), 0.032f);
-            glUniform1f(glGetUniformLocation(shaderLighting, "spotLight.cutOff"),glm::cos(glm::radians(12.5f)));
-            glUniform1f(glGetUniformLocation(shaderLighting, "spotLight.outerCutOff"), glm::cos(glm::radians(15.0f)));
-
-           
-            
-
-
-
-
-
-
-            GLint lightPosLoc = glGetUniformLocation(shaderLighting, "light.position"); 
-
-            GLint lightSpotDirLight = glGetUniformLocation(shaderLighting, "light.direction");
-
-            GLint lightSpotCutOffLoc = glGetUniformLocation(shaderLighting, "light.cutOff");
-
-            GLint lightSpotOuterCutOffLoc = glGetUniformLocation(shaderLighting, "light.outerCutOff");
-
-
-            glUniform3f(lightPosLoc, CameraPos.x, CameraPos.y, CameraPos.z); 
-            glUniform3f(lightSpotDirLight, CameraFront.x, CameraFront.y, CameraFront.z);
-            glUniform1f(lightSpotCutOffLoc, glm::cos(glm::radians(12.5f))); 
-            glUniform1f(lightSpotOuterCutOffLoc, glm::cos(glm::radians(17.5f)));
-
-            for (GLuint i = 0; i < 1; i++) 
-            {
-                
-
-            }
-            
-            
-
-
-            
-            /*glm::vec3 meshPos = glm::vec3(0.0f, 0.0f, 0.0f);
-            float meshScale = 1.0f;
-            float t = glfwGetTime();
-
-           
-            glUniform1i(glGetUniformLocation(shaderLighting, "unlit"), 0);
-            glUniform1i(glGetUniformLocation(shaderLighting, "material.diffuse"), 0);
-            glUniform1i(glGetUniformLocation(shaderLighting, "material.specular"), 1);
-            glUniform1f(glGetUniformLocation(shaderLighting, "material.shininess"), 32.0f);
-
-            GLint loc_model = glGetUniformLocation(shaderLighting, "model");
             glUniformMatrix4fv(glGetUniformLocation(shaderLighting, "view"), 1, GL_FALSE, glm::value_ptr(view));
             glUniformMatrix4fv(glGetUniformLocation(shaderLighting, "projection"), 1, GL_FALSE, glm::value_ptr(proj));
-            glUniform3fv(glGetUniformLocation(shaderLighting, "viewPos"), 1, glm::value_ptr(CameraPos));
+
+            // Material
+            GLint shininessLoc = glGetUniformLocation(shaderLighting, "material.shininess");
+             
+            
+            glUniform1f(shininessLoc, 32.0f);
+            
+
+            glUniform1i(glGetUniformLocation(shaderLighting, "material.diffuse"), 0);
+            glUniform1i(glGetUniformLocation(shaderLighting, "material.specular"), 1);
 
             
-            glm::vec3 dirColor = glm::vec3(0.1f, 0.2f, 0.8f);     
-            glm::vec3 dirFrom = glm::vec3(-5.0f, 6.0f, 5.0f);     
-            glm::vec3 dirDir = glm::normalize(meshPos - dirFrom);
-            glUniform3fv(glGetUniformLocation(shaderLighting, "dirLight.direction"), 1, glm::value_ptr(dirDir));
-            glUniform3fv(glGetUniformLocation(shaderLighting, "dirLight.ambient"), 1, glm::value_ptr(dirColor * 0.40f));
-            glUniform3fv(glGetUniformLocation(shaderLighting, "dirLight.diffuse"), 1, glm::value_ptr(dirColor * 0.90f));
-            glUniform3fv(glGetUniformLocation(shaderLighting, "dirLight.specular"), 1, glm::value_ptr(dirColor * 0.50f));
+
+            glUniform3f(glGetUniformLocation(shaderLighting, "dirLight.direction"), CameraFront.x, CameraFront.y, CameraFront.z);
+            glUniform3f(glGetUniformLocation(shaderLighting, "dirLight.ambient"), 0.1f, 0.1f, 0.1f);
+            glUniform3f(glGetUniformLocation(shaderLighting, "dirLight.diffuse"), 0.8f, 0.8f, 0.8f);
+            glUniform3f(glGetUniformLocation(shaderLighting, "dirLight.specular"), 0.5f, 0.5f, 0.5f);
+
+           
+
+            glUniform3f(glGetUniformLocation(shaderLighting, "pointLights[0].position"), PointLightPositions[0].x, PointLightPositions[0].y, PointLightPositions[0].z);
+            glUniform3f(glGetUniformLocation(shaderLighting, "pointLights[0].ambient"), 0.05f, 0.05f, 0.05f);
+            glUniform3f(glGetUniformLocation(shaderLighting, "pointLights[0].diffuse"), 0.8f, 0.1f, 0.1f);
+            glUniform3f(glGetUniformLocation(shaderLighting, "pointLights[0].specular"), 1.0f, 0.2f, 0.2f);
+
+            glUniform1f(glGetUniformLocation(shaderLighting, "pointLights[0].constant"), 1.0f);
+            glUniform1f(glGetUniformLocation(shaderLighting, "pointLights[0].linear"), 0.09f);
+            glUniform1f(glGetUniformLocation(shaderLighting, "pointLights[0].quadratic"), 0.032f);
 
             
-            glm::vec3 spotPos = meshPos + glm::vec3(0.0f, 3.0f, 0.0f);
-            glUniform3fv(glGetUniformLocation(shaderLighting, "spotLight.position"), 1, glm::value_ptr(spotPos));
+
+            glUniform3f(glGetUniformLocation(shaderLighting, "spotLight.position"), 0.0f, 100.0f, 0.0f);
             glUniform3f(glGetUniformLocation(shaderLighting, "spotLight.direction"), 0.0f, -1.0f, 0.0f);
-            glUniform1f(glGetUniformLocation(shaderLighting, "spotLight.cutOff"), cosf(glm::radians(12.0f)));
-            glUniform1f(glGetUniformLocation(shaderLighting, "spotLight.outerCutOff"), cosf(glm::radians(18.0f)));
-            glUniform1f(glGetUniformLocation(shaderLighting, "spotLight.constant"), 1.0f);
-            glUniform1f(glGetUniformLocation(shaderLighting, "spotLight.linear"), 0.05f);
-            glUniform1f(glGetUniformLocation(shaderLighting, "spotLight.quadratic"), 0.01f);
+
             glUniform3f(glGetUniformLocation(shaderLighting, "spotLight.ambient"), 0.0f, 0.0f, 0.0f);
-            glUniform3f(glGetUniformLocation(shaderLighting, "spotLight.diffuse"), 1.5f, 1.5f, 1.3f);
+            glUniform3f(glGetUniformLocation(shaderLighting, "spotLight.diffuse"), 1.0f, 1.0f, 1.0f);
             glUniform3f(glGetUniformLocation(shaderLighting, "spotLight.specular"), 1.0f, 1.0f, 1.0f);
 
-           
-            glm::vec3 pointColor = glm::vec3(1.0f, 0.5f, 0.2f);  
-            float orbitRadius = 2.5f;
-            float orbitSpeed = 1.0f; 
-            glm::vec3 pointPos = meshPos + glm::vec3(cosf(t * orbitSpeed) * orbitRadius,
-                1.0f,
-                sinf(t * orbitSpeed) * orbitRadius);
-            glUniform3fv(glGetUniformLocation(shaderLighting, "pointLights[0].position"), 1, glm::value_ptr(pointPos));
-            glUniform1f(glGetUniformLocation(shaderLighting, "pointLights[0].constant"), 1.0f);
-            glUniform1f(glGetUniformLocation(shaderLighting, "pointLights[0].linear"), 0.22f);
-            glUniform1f(glGetUniformLocation(shaderLighting, "pointLights[0].quadratic"), 0.20f);
-            glUniform3f(glGetUniformLocation(shaderLighting, "pointLights[0].ambient"), 0.0f, 0.0f, 0.0f);
-            glUniform3fv(glGetUniformLocation(shaderLighting, "pointLights[0].diffuse"), 1, glm::value_ptr(pointColor * 1.5f));
-            glUniform3fv(glGetUniformLocation(shaderLighting, "pointLights[0].specular"), 1, glm::value_ptr(pointColor));
+            glUniform1f(glGetUniformLocation(shaderLighting, "spotLight.constant"), 1.0f);
+            glUniform1f(glGetUniformLocation(shaderLighting, "spotLight.linear"), 0.09f);
+            glUniform1f(glGetUniformLocation(shaderLighting, "spotLight.quadratic"), 0.032f);
+
+            glUniform1f(glGetUniformLocation(shaderLighting, "spotLight.cutOff"), glm::cos(glm::radians(19.5f)));
+            glUniform1f(glGetUniformLocation(shaderLighting, "spotLight.outerCutOff"), glm::cos(glm::radians(25.5f)));
 
            
-            glm::mat4 planeModel = glm::scale(glm::mat4(1.0f), glm::vec3(3.0f));
-            glUniformMatrix4fv(loc_model, 1, GL_FALSE, glm::value_ptr(planeModel));
-            glUniform1f(glGetUniformLocation(shaderLighting, "uvScale"), 4.0f);
+
+            glm::mat4 planeModel = glm::mat4(1.0f);
+            planeModel = glm::translate(planeModel, glm::vec3(0.0f, -1.0f, 0.0f));
+            planeModel = glm::scale(planeModel, glm::vec3(3.0f));
+
+            glUniformMatrix4fv(glGetUniformLocation(shaderLighting, "model"), 1, GL_FALSE, glm::value_ptr(planeModel));
+
             glActiveTexture(GL_TEXTURE0);
             glBindTexture(GL_TEXTURE_2D, planeTexture);
+
             glActiveTexture(GL_TEXTURE1);
             glBindTexture(GL_TEXTURE_2D, planeTexture);
+
             glBindVertexArray(meshes[5].vao);
             glDrawArrays(GL_TRIANGLES, 0, meshes[5].index_count);
 
-           
-            glm::mat4 meshModel = glm::translate(glm::mat4(1.0f), meshPos) *
-                glm::scale(glm::mat4(1.0f), glm::vec3(meshScale));
-            glUniformMatrix4fv(loc_model, 1, GL_FALSE, glm::value_ptr(meshModel));
-            glUniform1f(glGetUniformLocation(shaderLighting, "uvScale"), 1.0f);
+          
+
+            glm::vec3 shoePosition(0.0f, 0.0f, 0.0f);
+
+            glm::mat4 shoeModel = glm::mat4(1.0f);
+            shoeModel = glm::translate(shoeModel, shoePosition);
+            shoeModel = glm::scale(shoeModel, glm::vec3(1.0f));
+
+            glUniformMatrix4fv(glGetUniformLocation(shaderLighting, "model"), 1, GL_FALSE, glm::value_ptr(shoeModel));
+
             glActiveTexture(GL_TEXTURE0);
             glBindTexture(GL_TEXTURE_2D, carTexture);
+
             glActiveTexture(GL_TEXTURE1);
             glBindTexture(GL_TEXTURE_2D, carTexture);
+
             glBindVertexArray(meshes[1].vao);
             glDrawArrays(GL_TRIANGLES, 0, meshes[1].index_count);
-            */
 
-
-
-
+            glBindVertexArray(0);
         }
+
+
+
+
+       
 
 
 
