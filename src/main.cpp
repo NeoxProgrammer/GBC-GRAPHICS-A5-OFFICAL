@@ -741,7 +741,7 @@ int main()
 
         if (app.object_index == 2)
         {
-            //https://www.youtube.com/watch?v=vnUQOIODAKc useful video recomennded
+            
             glClearColor(0.05f, 0.05f, 0.1f, 1.0f);
             
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -749,14 +749,14 @@ int main()
             glEnable(GL_DEPTH_TEST);
             glUseProgram(shaderLighting);
 
-            // Camera
+           
             GLint viewPosLoc = glGetUniformLocation(shaderLighting, "viewPos");
             glUniform3f(viewPosLoc, CameraPos.x, CameraPos.y, CameraPos.z);
 
             glUniformMatrix4fv(glGetUniformLocation(shaderLighting, "view"), 1, GL_FALSE, glm::value_ptr(view));
             glUniformMatrix4fv(glGetUniformLocation(shaderLighting, "projection"), 1, GL_FALSE, glm::value_ptr(proj));
 
-            // Material
+            
             GLint shininessLoc = glGetUniformLocation(shaderLighting, "material.shininess");
              
             
