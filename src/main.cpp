@@ -741,6 +741,7 @@ int main()
 
         if (app.object_index == 2)
         {
+            //https://www.youtube.com/watch?v=vnUQOIODAKc useful video recomennded
             glClearColor(0.05f, 0.05f, 0.1f, 1.0f);
             
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -767,7 +768,7 @@ int main()
 
             
 
-            glUniform3f(glGetUniformLocation(shaderLighting, "dirLight.direction"), CameraFront.x, CameraFront.y, CameraFront.z);
+            glUniform3f(glGetUniformLocation(shaderLighting, "dirLight.direction"), 0.0f, -0.3f, -1.0f);
             glUniform3f(glGetUniformLocation(shaderLighting, "dirLight.ambient"), 0.0f, 0.05f, 0.0f);
             glUniform3f(glGetUniformLocation(shaderLighting, "dirLight.diffuse"), 0.0f, 0.2f, 0.0f);
             glUniform3f(glGetUniformLocation(shaderLighting, "dirLight.specular"), 0.0f, 0.25f, 0.0f);
