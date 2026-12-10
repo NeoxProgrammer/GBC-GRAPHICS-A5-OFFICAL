@@ -104,7 +104,7 @@ glm::vec3 PointLightPositions[] =
 
 
 
-
+float radius = 3.0f;
 
 
 
@@ -768,11 +768,19 @@ int main()
             
 
             glUniform3f(glGetUniformLocation(shaderLighting, "dirLight.direction"), CameraFront.x, CameraFront.y, CameraFront.z);
-            glUniform3f(glGetUniformLocation(shaderLighting, "dirLight.ambient"), 0.1f, 0.1f, 0.1f);
-            glUniform3f(glGetUniformLocation(shaderLighting, "dirLight.diffuse"), 0.8f, 0.8f, 0.8f);
-            glUniform3f(glGetUniformLocation(shaderLighting, "dirLight.specular"), 0.5f, 0.5f, 0.5f);
+            glUniform3f(glGetUniformLocation(shaderLighting, "dirLight.ambient"), 0.0f, 0.05f, 0.0f);
+            glUniform3f(glGetUniformLocation(shaderLighting, "dirLight.diffuse"), 0.0f, 0.2f, 0.0f);
+            glUniform3f(glGetUniformLocation(shaderLighting, "dirLight.specular"), 0.0f, 0.25f, 0.0f);
+           
 
            
+
+
+
+            float angle = glfwGetTime();
+            
+
+            PointLightPositions[0] = glm::vec3(cos(angle) * radius, 0.5f, sin(angle) * radius);
 
             glUniform3f(glGetUniformLocation(shaderLighting, "pointLights[0].position"), PointLightPositions[0].x, PointLightPositions[0].y, PointLightPositions[0].z);
             glUniform3f(glGetUniformLocation(shaderLighting, "pointLights[0].ambient"), 0.05f, 0.05f, 0.05f);
@@ -785,11 +793,11 @@ int main()
 
             
 
-            glUniform3f(glGetUniformLocation(shaderLighting, "spotLight.position"), 0.0f, 100.0f, 0.0f);
+            glUniform3f(glGetUniformLocation(shaderLighting, "spotLight.position"), 0.0f, 3.0f, 0.0f);
             glUniform3f(glGetUniformLocation(shaderLighting, "spotLight.direction"), 0.0f, -1.0f, 0.0f);
 
             glUniform3f(glGetUniformLocation(shaderLighting, "spotLight.ambient"), 0.0f, 0.0f, 0.0f);
-            glUniform3f(glGetUniformLocation(shaderLighting, "spotLight.diffuse"), 1.0f, 1.0f, 1.0f);
+            glUniform3f(glGetUniformLocation(shaderLighting, "spotLight.diffuse"), 1.5f, 1.5f, 1.5f);
             glUniform3f(glGetUniformLocation(shaderLighting, "spotLight.specular"), 1.0f, 1.0f, 1.0f);
 
             glUniform1f(glGetUniformLocation(shaderLighting, "spotLight.constant"), 1.0f);
