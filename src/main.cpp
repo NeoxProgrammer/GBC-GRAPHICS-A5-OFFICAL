@@ -778,10 +778,10 @@ int main()
 
 
 
-            float angle = glfwGetTime();
+            float time = glfwGetTime();
             
 
-            PointLightPositions[0] = glm::vec3(cos(angle) * radius, 0.5f, sin(angle) * radius);
+            PointLightPositions[0] = glm::vec3(cos(time) * radius, 0.5f, sin(time) * radius);
 
             glUniform3f(glGetUniformLocation(shaderLighting, "pointLights[0].position"), PointLightPositions[0].x, PointLightPositions[0].y, PointLightPositions[0].z);
             glUniform3f(glGetUniformLocation(shaderLighting, "pointLights[0].ambient"), 0.05f, 0.05f, 0.05f);
@@ -812,7 +812,7 @@ int main()
 
             glm::mat4 planeModel = glm::mat4(1.0f);
             planeModel = glm::translate(planeModel, glm::vec3(0.0f, -1.0f, 0.0f));
-            planeModel = glm::scale(planeModel, glm::vec3(3.0f));
+            planeModel = glm::scale(planeModel, glm::vec3(1.5f));
 
             glUniformMatrix4fv(glGetUniformLocation(shaderLighting, "model"), 1, GL_FALSE, glm::value_ptr(planeModel));
 
